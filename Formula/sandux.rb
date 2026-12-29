@@ -1,28 +1,28 @@
 class Sandux < Formula
   desc "Isolated Linux boxes for AI agents"
   homepage "https://github.com/igarinpiano/sandux"
-  version "2026.12.29.1800"
+  version "2026.12.30.003"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/igarinpiano/sandux/releases/download/20261229-4ea8cf1/sandux-macos.tar.gz"
-      sha256 "c02467bbd1d59ec08f260c045d33c1dc63a5b8e1ab091aae068e275c166f4044"
+      url "https://github.com/igarinpiano/sandux/releases/download/20261229-3f23217/sandux-macos.tar.gz"
+      sha256 "4885fbcf83d42f3428d65c440605743dfa4bc67ef14efc4aa47964a646a5f8d3"
     end
     on_intel do
-      url "https://github.com/igarinpiano/sandux/releases/download/20261229-4ea8cf1/sandux-macos.tar.gz"
-      sha256 "c02467bbd1d59ec08f260c045d33c1dc63a5b8e1ab091aae068e275c166f4044"
+      url "https://github.com/igarinpiano/sandux/releases/download/20261229-3f23217/sandux-macos.tar.gz"
+      sha256 "4885fbcf83d42f3428d65c440605743dfa4bc67ef14efc4aa47964a646a5f8d3"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/igarinpiano/sandux/releases/download/20261229-4ea8cf1/sandux-linux-aarch64.tar.gz"
-      sha256 "817e11a0357876efad90ebaa91a8bd930ec7c43015a995dba858cd962328c4c7"
+      url "https://github.com/igarinpiano/sandux/releases/download/20261229-3f23217/sandux-linux-aarch64.tar.gz"
+      sha256 "52b4f09670ae3efe008dbde084a7e50d471618a06aaad47813fd73e07fa2b676"
     end
     on_intel do
-      url "https://github.com/igarinpiano/sandux/releases/download/20261229-4ea8cf1/sandux-linux-x86_64.tar.gz"
-      sha256 "53ff0cd47f7cde5c97f8088608241d7ce3dd8b80b001bee97c2d51e686923f75"
+      url "https://github.com/igarinpiano/sandux/releases/download/20261229-3f23217/sandux-linux-x86_64.tar.gz"
+      sha256 "eae9a66a4d43498671bf31f5e0a7bd18c4f4dc293088e7e3478b1f060ca87774"
     end
   end
 

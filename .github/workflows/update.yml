@@ -2,7 +2,7 @@ name: update
 # Takes the formula that comes with each release of Sandux (packaging/make.sh there writes it), every hour
 on:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '17,47 * * * *'
   workflow_dispatch:
 permissions:
   contents: write

@@ -1,0 +1,37 @@
+name: update
+# Takes the formula that comes with each release of Sandux (packaging/make.sh there writes it), every hour
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: update
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FROM: igarinpiano/sandux
+    steps:
+      - name: take the formula of the latest release
+        run: |
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c http.extraheader="$auth" clone -q --depth 1 "https://github.com/$GITHUB_REPOSITORY" tap && cd tap
+          tag="$(gh release view -R "$FROM" --json tagName --jq .tagName)"
+          if ! gh release view "$tag" -R "$FROM" --json assets --jq '.assets[].name' | grep -qx sandux.rb; then
+            echo "$tag has no formula"; exit 0
+          fi
+          gh release download "$tag" -R "$FROM" -p sandux.rb -O new.rb
+          # It must only point to the files of that release
+          ruby -c new.rb
+          [ "$(grep -c '^ *url ' new.rb)" -gt 0 ]
+          if grep '^ *url ' new.rb | grep -vF "url \"https://github.com/$FROM/releases/download/$tag/"; then echo "::error::the lines above point elsewhere"; exit 1; fi
+          mv new.rb Formula/sandux.rb
+          git add -A
+          if git diff --cached --quiet; then echo "$tag is there already"; exit 0; fi
+          version="$(sed -n 's/^  version "\(.*\)"$/\1/p' Formula/sandux.rb)"; [ -n "$version" ]
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "sandux $version"
+          git -c http.extraheader="$auth" push -q && echo "now at sandux $version ($tag)"

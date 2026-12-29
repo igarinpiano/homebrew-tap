@@ -6,4 +6,4 @@ The [Homebrew](https://brew.sh) tap for [Sandux](https://github.com/igarinpiano/
 brew install igarinpiano/tap/sandux
 ```
 
-The formula comes with every release of Sandux, and gets here by itself within the hour. Please report problems in [Sandux's issues](https://github.com/igarinpiano/sandux/issues).
+The formula comes with every release of Sandux, and gets here by itself right after it. Please report problems in [Sandux's issues](https://github.com/igarinpiano/sandux/issues).
